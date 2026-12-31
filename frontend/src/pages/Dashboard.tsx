@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Charts from '../charts/Charts'
 import { MODS, SPSS, type Packet } from '../services/api'
 
+const ACCENTS = ['#22d3ee', '#a78bfa', '#f59e0b', '#34d399', '#f472b6']
 const num = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? '—' : v.toFixed(d))
 
 export default function Dashboard({ packets, total }: { packets: Packet[]; total: number }) {
@@ -32,8 +33,8 @@ export default function Dashboard({ packets, total }: { packets: Packet[]; total
         {age === null ? 'No packets yet' : live ? '● LIVE' : `Stalled: last packet ${Math.round(age)} s ago`}
       </p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        {cards.map(([label, value, kind]) => (
-          <div key={label} className="panel">
+        {cards.map(([label, value, kind], i) => (
+          <div key={label} className="panel" style={{ borderTop: `4px solid ${ACCENTS[i % 5]}`, background: `linear-gradient(${ACCENTS[i % 5]}26, var(--panel))` }}>
             <p className="text-xs text-slate-400">{label}</p>
             <p className={`my-1 font-mono text-2xl ${label.startsWith('Estimation') && last
               ? err <= 0.5 ? 'text-green-400' : err <= 1.5 ? 'text-orange-400' : 'text-red-400' : 'text-cyan-200'}`}>{value}</p>

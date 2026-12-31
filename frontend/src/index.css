@@ -1,7 +1,19 @@
 @import "tailwindcss";
-body { background: #050b18; color: #dbe7ff; font-family: Inter, "Segoe UI", system-ui, sans-serif; }
-.panel { background: #0a1428; border: 1px solid #16284a; border-radius: 10px; padding: 14px; }
-.ctl { background: #061022; border: 1px solid #1d3562; border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+:root { --bg: #050b18; --fg: #dbe7ff; --panel: #0a1428; --edge: #16284a; --field: #061022; --accent: #67e8f9;
+  --c1: #22d3ee; --c2: #3b82f6; --c3: #a78bfa; --c4: #f59e0b; color-scheme: dark; }
+:root[data-theme="black"] { --bg: #000; --fg: #e5e5e5; --panel: #0d0d0d; --edge: #2a2a2a; --field: #050505; }
+:root[data-theme="radar"] { --bg: #020d06; --fg: #d1fae5; --panel: #06190d; --edge: #14532d; --field: #031207; --accent: #4ade80;
+  --c1: #4ade80; --c2: #a3e635; --c3: #2dd4bf; --color-cyan-200: #bbf7d0; --color-cyan-300: #4ade80; --color-cyan-400: #4ade80; }
+:root[data-theme="light"] { --bg: #eef2f9; --fg: #0f172a; --panel: #fff; --edge: #cbd5e1; --field: #fff; --accent: #0e7490;
+  --c1: #0891b2; --c2: #1d4ed8; --c3: #7c3aed; --c4: #b45309; color-scheme: light;
+  --color-slate-300: #334155; --color-slate-400: #475569; --color-slate-500: #64748b; --color-slate-600: #64748b; --color-slate-800: #e2e8f0;
+  --color-cyan-200: #155e75; --color-cyan-300: #0e7490; --color-cyan-400: #0891b2; --color-violet-300: #6d28d9;
+  --color-amber-300: #b45309; --color-amber-400: #b45309; --color-emerald-300: #047857; --color-emerald-400: #047857;
+  --color-sky-300: #0369a1; --color-green-400: #15803d; --color-orange-300: #c2410c; --color-orange-400: #c2410c;
+  --color-blue-950: #dbeafe; }
+body { background: var(--bg); color: var(--fg); font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+.panel { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 14px; }
+.ctl { background: var(--field); border: 1px solid var(--edge); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
 table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid #13223f; white-space: nowrap; }
-th { color: #67e8f9; font-weight: 600; }
+th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
+th { color: var(--accent); font-weight: 600; }

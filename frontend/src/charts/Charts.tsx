@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { Bar, BarChart, Brush, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { MODS, SNRS, SPSS, type Packet } from '../services/api'
 
-const COLORS = ['#22d3ee', '#3b82f6', '#a78bfa', '#f59e0b']
-const tip = { contentStyle: { background: '#061022', border: '1px solid #1d3562', fontSize: 12 } }
+const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)']
+const tip = { contentStyle: { background: 'var(--field)', border: '1px solid var(--edge)', fontSize: 12 } }
 const fmt = (v: unknown) => (typeof v === 'number' ? Number(v.toPrecision(4)) : String(v))
 
 function Panel({ title, empty, children }: { title: string; empty: boolean; children: React.ReactElement }) {
@@ -22,13 +22,13 @@ function Lines({ title, data, x, keys, brush, log }: {
   return (
     <Panel title={title} empty={!data.length}>
       <LineChart data={data}>
-        <CartesianGrid stroke="#13223f" />
+        <CartesianGrid stroke="var(--edge)" />
         <XAxis dataKey={x} stroke="#64748b" fontSize={11} />
         <YAxis stroke="#64748b" fontSize={11} scale={log ? 'log' : 'auto'} domain={['auto', 'auto']} allowDataOverflow={log} />
         <Tooltip {...tip} formatter={fmt} />
         <Legend />
         {keys.map((k, i) => <Line key={k} dataKey={k} stroke={COLORS[i]} connectNulls isAnimationActive={false} dot={data.length < 60} />)}
-        {brush && <Brush dataKey={x} height={18} stroke="#3b82f6" fill="#061022" />}
+        {brush && <Brush dataKey={x} height={18} stroke="#3b82f6" fill="var(--field)" />}
       </LineChart>
     </Panel>
   )
@@ -77,10 +77,10 @@ export function Bars({ title, data, keys, x = 'snr' }: { title: string; data: ob
   return (
     <Panel title={title} empty={!data.length}>
       <BarChart data={data}>
-        <CartesianGrid stroke="#13223f" />
+        <CartesianGrid stroke="var(--edge)" />
         <XAxis dataKey={x} stroke="#64748b" fontSize={11} />
         <YAxis stroke="#64748b" fontSize={11} />
-        <Tooltip {...tip} formatter={fmt} cursor={{ fill: '#10213f' }} />
+        <Tooltip {...tip} formatter={fmt} cursor={{ fill: 'var(--edge)', opacity: 0.4 }} />
         <Legend />
         {keys.map((k, i) => <Bar key={k} dataKey={k} fill={COLORS[i]} isAnimationActive={false} />)}
       </BarChart>

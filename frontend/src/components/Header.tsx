@@ -7,6 +7,11 @@ const Dot = ({ ok, label }: { ok: boolean; label: string }) => (
 
 export default function Header({ socket, server, source, setSource }: { socket: boolean; server: boolean; source: Source; setSource: (s: Source) => void }) {
   const [time, setTime] = useState(new Date())
+  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('theme') || 'navy' } catch { return 'navy' } })
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('theme', theme) } catch { /* storage unavailable */ }
+  }, [theme])
   useEffect(() => { const t = setInterval(() => setTime(new Date()), 1000); return () => clearInterval(t) }, [])
   return (
     <header className="panel flex flex-wrap items-center gap-4">
@@ -20,6 +25,10 @@ export default function Header({ socket, server, source, setSource }: { socket: 
       <span className="font-mono text-xs">{time.toLocaleString()}</span>
       <select className="ctl" value={source} onChange={(e) => setSource(e.target.value as Source)} aria-label="Data source">
         <option value="simulation">Simulation data</option><option value="hardware">Hardware data</option><option value="demo">Demo data</option>
+      </select>
+      <select className="ctl" value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Theme">
+        <option value="navy">Navy theme</option><option value="black">Black theme</option>
+        <option value="radar">Radar green theme</option><option value="light">Light theme</option>
       </select>
       <a className="text-xs text-cyan-400 underline" href="https://github.com/RAVINA-SHAN/SPECTRA-X" target="_blank" rel="noreferrer">GitHub</a>
     </header>

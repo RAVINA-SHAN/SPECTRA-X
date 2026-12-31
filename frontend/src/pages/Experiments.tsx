@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { API, getJson, MODS, SNRS, SPSS, type Experiment, type Packet, type Source } from '../services/api'
 
+const MOD_COLOR: Record<string, string> = { BPSK: 'text-cyan-300', QPSK: 'text-violet-300', PCMFM: 'text-amber-300' }
 const STATE: Record<string, string> = {
-  completed: 'bg-green-900 text-green-300', running: 'bg-blue-900 text-cyan-200',
+  completed: 'bg-green-900 text-green-300', running: 'bg-cyan-400 text-black font-bold',
   pending: 'bg-slate-800 text-slate-300', error: 'bg-red-900 text-red-300',
 }
 
@@ -37,9 +38,9 @@ export default function Experiments({ source, packets }: { source: Source; packe
         <h3 className="mb-2 text-sm font-semibold text-cyan-300">Test matrix: {done} of 60 completed</h3>
         <table><thead><tr><th>Modulation / SPS</th>{SNRS.map((n) => <th key={n}>{n} dB</th>)}</tr></thead>
           <tbody>{MODS.flatMap((m) => SPSS.map((s) => (
-            <tr key={m + s}><td>{m} / {s}</td>{SNRS.map((n) => {
+            <tr key={m + s}><td className={`font-semibold ${MOD_COLOR[m]}`}>{m} / {s}</td>{SNRS.map((n) => {
               const st = cell(m, s, n)
-              return <td key={n}><span className={`rounded px-2 py-0.5 text-xs ${st ? STATE[st] : 'text-slate-600'}`}>{st ?? 'not run'}</span></td>
+              return <td key={n}><span className={`rounded px-2 py-0.5 text-xs ${st ? STATE[st] : 'bg-slate-800/60 text-slate-500'}`}>{st ?? 'not run'}</span></td>
             })}</tr>)))}</tbody></table>
       </section>
 
