@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Packet } from '../services/api'
 
-const COLORS = ['var(--color-cyan-300)', 'var(--color-violet-300)', 'var(--color-amber-300)', 'var(--color-emerald-300)']
+const COLORS = ['var(--color-cyan-300)', 'var(--color-violet-300)', 'var(--color-amber-300)', 'var(--color-emerald-300)', 'var(--color-sky-300)']
 
 export default function Sidebar({ pages, page, setPage, packets }: {
   pages: string[]; page: string; setPage: (p: string) => void; packets: Packet[]
