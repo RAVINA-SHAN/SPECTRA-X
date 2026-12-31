@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: spectra-x
+    runtime: docker
+    plan: free
+    autoDeploy: false   # GitHub Actions deploys, only after checks pass
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

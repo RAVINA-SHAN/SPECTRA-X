@@ -1,0 +1,26 @@
+import { useState } from 'react'
+import Header from './components/Header'
+import Compare from './pages/Compare'
+import Dashboard from './pages/Dashboard'
+import Experiments from './pages/Experiments'
+import Log from './pages/Log'
+import { useTelemetry, type Source } from './services/api'
+
+const PAGES = ['Dashboard', 'Experiments', 'Comparison', 'Telemetry log']
+
+export default function App() {
+  const [source, setSource] = useState<Source>('simulation')
+  const [page, setPage] = useState(PAGES[0])
+  const { packets, total, socket, server } = useTelemetry(source)
+  return (
+    <main className="mx-auto max-w-[1600px] space-y-4 p-4">
+      <Header socket={socket} server={server} source={source} setSource={setSource} />
+      {source === 'demo' && <p className="rounded bg-orange-500 p-2 text-center font-bold text-black">DEMO DATA: synthetic values for interface testing, not measurements</p>}
+      <nav className="flex gap-2">{PAGES.map((p) => <button key={p} className={`ctl ${p === page ? 'border-cyan-400 text-cyan-300' : ''}`} onClick={() => setPage(p)}>{p}</button>)}</nav>
+      {page === PAGES[0] && <Dashboard packets={packets} total={total} />}
+      {page === PAGES[1] && <Experiments source={source} packets={packets} />}
+      {page === PAGES[2] && <Compare source={source} total={total} />}
+      {page === PAGES[3] && <Log packets={packets} />}
+    </main>
+  )
+}

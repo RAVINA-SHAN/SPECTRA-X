@@ -1,0 +1,7 @@
+@import "tailwindcss";
+body { background: #050b18; color: #dbe7ff; font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+.panel { background: #0a1428; border: 1px solid #16284a; border-radius: 10px; padding: 14px; }
+.ctl { background: #061022; border: 1px solid #1d3562; border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid #13223f; white-space: nowrap; }
+th { color: #67e8f9; font-weight: 600; }
