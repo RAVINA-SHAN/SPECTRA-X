@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import Charts from '../charts/Charts'
 import { MODS, SPSS, type Packet } from '../services/api'
 
-const ACCENTS = ['#22d3ee', '#a78bfa', '#f59e0b', '#34d399', '#f472b6']
+// Card index ranges in display order.
+const GROUPS: [string, number, number][] = [['Signal configuration', 0, 4], ['Estimation result', 4, 7], ['Link measurements', 7, 10]]
 const num = (v: number | null | undefined, d = 2) => (v === null || v === undefined ? '—' : v.toFixed(d))
 
 export default function Dashboard({ packets, total }: { packets: Packet[]; total: number }) {
@@ -32,14 +33,21 @@ export default function Dashboard({ packets, total }: { packets: Packet[]; total
       <p className={`text-sm font-semibold ${live ? 'text-green-400' : 'text-orange-400'}`}>
         {age === null ? 'No packets yet' : live ? '● LIVE' : `Stalled: last packet ${Math.round(age)} s ago`}
       </p>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        {cards.map(([label, value, kind], i) => (
-          <div key={label} className="panel" style={{ borderTop: `4px solid ${ACCENTS[i % 5]}`, background: `linear-gradient(${ACCENTS[i % 5]}26, var(--panel))` }}>
-            <p className="text-xs text-slate-400">{label}</p>
-            <p className={`my-1 font-mono text-2xl ${label.startsWith('Estimation') && last
-              ? err <= 0.5 ? 'text-green-400' : err <= 1.5 ? 'text-orange-400' : 'text-red-400' : 'text-cyan-200'}`}>{value}</p>
-            <p className="text-[10px] uppercase tracking-widest text-slate-500">{kind}</p>
-          </div>
+      <div className="grid gap-3 2xl:grid-cols-[4fr_3fr_3fr]">
+        {GROUPS.map(([title, from, to]) => (
+          <section key={title} className="panel">
+            <h3 className="mb-2 font-semibold">{title}</h3>
+            <div className="flex flex-wrap gap-px overflow-hidden rounded" style={{ background: 'var(--edge)' }}>
+              {cards.slice(from, to).map(([label, value, kind]) => (
+                <div key={label} className="flex-1 basis-36 p-3" style={{ background: 'var(--field)' }}>
+                  <p className="text-xs text-slate-400">{label}</p>
+                  <p className={`my-1 font-mono text-2xl ${label.startsWith('Estimation') && last
+                    ? err <= 0.5 ? 'text-green-400' : err <= 1.5 ? 'text-orange-400' : 'text-red-400' : ''}`}>{value}</p>
+                  <p className="text-[10px] uppercase tracking-widest text-slate-500">{kind}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
       {last?.warnings.length ? <p className="panel text-sm text-orange-400">Latest packet: {last.warnings.join('; ')}</p> : null}

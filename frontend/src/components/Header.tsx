@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Source } from '../services/api'
 
 const Dot = ({ ok, label }: { ok: boolean; label: string }) => (
-  <span className="flex items-center gap-1.5 text-xs"><span className={`h-2 w-2 rounded-full ${ok ? 'bg-green-400' : 'bg-red-500'}`} />{label}</span>
+  <span className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs" style={{ borderColor: 'var(--edge)', background: 'var(--field)' }}><span className={`h-2 w-2 rounded-full ${ok ? 'bg-green-400' : 'bg-red-500'}`} />{label}</span>
 )
 
 export default function Header({ socket, server, source, setSource }: { socket: boolean; server: boolean; source: Source; setSource: (s: Source) => void }) {

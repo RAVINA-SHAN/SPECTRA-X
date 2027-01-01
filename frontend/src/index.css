@@ -14,7 +14,10 @@
   --color-sky-300: #0369a1; --color-green-400: #15803d; --color-orange-300: #c2410c; --color-orange-400: #c2410c;
   --color-blue-950: #dbeafe; }
 body { background: var(--bg); color: var(--fg); font-family: Inter, "Segoe UI", system-ui, sans-serif; }
-.panel { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
+section.panel > h3 { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.ctl:hover, a.ctl:hover { border-color: var(--accent); }
 .ctl { background: var(--field); border: 1px solid var(--edge); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
 table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 5px 9px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
